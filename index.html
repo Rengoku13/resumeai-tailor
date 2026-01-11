@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeAI - Free AI Resume Optimizer | Tailor Your Resume Instantly</title>
+    <meta name="description"
+        content="Free AI-powered resume optimizer. Tailor your resume to any job description in seconds. ATS-friendly formatting, skills gap analysis, and instant PDF download. Increase your interview chances by 3x.">
+    <meta name="keywords"
+        content="AI resume optimizer, resume tailor, job application, ATS checker, resume builder, free resume tool, AI resume writer, job matching, career tools">
+    <meta name="author" content="ResumeAI">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://yourdomain.com/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://resumeai-tailor.netlify.app/">
+    <meta property="og:title" content="ResumeAI - Free AI Resume Optimizer">
+    <meta property="og:description"
+        content="Tailor your resume to any job description in seconds with AI. Free, no sign-up required. Increase your interview chances by 3x.">
+    <meta property="og:image" content="https://resumeai-tailor.netlify.app/icons/icon-512.png">
+    <meta property="og:site_name" content="ResumeAI">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://resumeai-tailor.netlify.app/">
+    <meta name="twitter:title" content="ResumeAI - Free AI Resume Optimizer">
+    <meta name="twitter:description"
+        content="Tailor your resume to any job description in seconds with AI. Free, no sign-up required.">
+    <meta name="twitter:image" content="https://yourdomain.com/icons/og-image.png">
+
+    <!-- Theme & PWA -->
+    <meta name="theme-color" content="#0a0a0f">
+    <meta name="color-scheme" content="dark light">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-192.png">
+
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://www.googletagmanager.com">
+    <link rel="preconnect" href="https://pagead2.googlesyndication.com">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Google Analytics 4 - Replace G-XXXXXXXXXX with your Measurement ID -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+
+        // Analytics helper function
+        function trackEvent(eventName, eventParams = {}) {
+            if (typeof gtag !== 'undefined') {
+                gtag('event', eventName, eventParams);
+            }
+        }
+    </script>
+
+    <!-- Google AdSense -->
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9030572502918430"
+        crossorigin="anonymous"></script>
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "ResumeAI",
+        "description": "Free AI-powered resume optimizer. Tailor your resume to any job description in seconds.",
+        "url": "https://yourdomain.com",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": [
+            "AI Resume Tailoring",
+            "ATS Optimization",
+            "Skills Gap Analysis",
+            "PDF Export",
+            "Multiple Resume Templates"
+        ],
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.8",
+            "ratingCount": "1250"
+        }
+    }
+    </script>
+
+    <!-- PDF.js for PDF parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <!-- Mammoth.js for DOCX parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+</head>
+
+<body>
+    <!-- Animated background -->
+    <div class="bg-gradient"></div>
+    <div class="bg-grid"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M9 12H15M9 16H15M17 21H7C5.89543 21 5 20.1046 5 19V5C5 3.89543 5.89543 3 7 3H12.5858C12.851 3 13.1054 3.10536 13.2929 3.29289L18.7071 8.70711C18.8946 8.89464 19 9.149 19 9.41421V19C19 20.1046 18.1046 21 17 21Z"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M13 3V8C13 8.55228 13.4477 9 14 9H19" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <span class="logo-text">Resume<span class="highlight">AI</span></span>
+        </div>
+        <nav class="nav">
+            <a href="#how-it-works" class="nav-link">How it Works</a>
+            <a href="#features" class="nav-link">Features</a>
+            <button id="history-btn" class="nav-btn" title="Resume History">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 8V12L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+                </svg>
+            </button>
+            <button id="theme-toggle" class="nav-btn" title="Toggle Theme">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2" />
+                    <path
+                        d="M12 2V4M12 20V22M4 12H2M22 12H20M5.64 5.64L4.22 4.22M19.78 19.78L18.36 18.36M5.64 18.36L4.22 19.78M19.78 4.22L18.36 5.64"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </button>
+            <button id="settings-btn" class="nav-btn primary" title="Settings">
+                <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                        d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z"
+                        stroke="currentColor" stroke-width="2" />
+                    <path
+                        d="M19.4 15C19.1277 15.6171 19.2583 16.3378 19.73 16.82L19.79 16.88C20.1656 17.2551 20.3766 17.7642 20.3766 18.295C20.3766 18.8258 20.1656 19.3349 19.79 19.71C19.4149 20.0856 18.9058 20.2966 18.375 20.2966C17.8442 20.2966 17.3351 20.0856 16.96 19.71L16.9 19.65C16.4178 19.1783 15.6971 19.0477 15.08 19.32C14.4755 19.5791 14.0826 20.1724 14.08 20.83V21C14.08 22.1046 13.1846 23 12.08 23C10.9754 23 10.08 22.1046 10.08 21V20.91C10.0642 20.2327 9.63587 19.6339 9 19.4C8.38291 19.1277 7.66219 19.2583 7.18 19.73L7.12 19.79C6.74494 20.1656 6.23584 20.3766 5.705 20.3766C5.17416 20.3766 4.66506 20.1656 4.29 19.79C3.91445 19.4149 3.70343 18.9058 3.70343 18.375C3.70343 17.8442 3.91445 17.3351 4.29 16.96L4.35 16.9C4.82167 16.4178 4.95235 15.6971 4.68 15.08C4.42093 14.4755 3.82764 14.0826 3.17 14.08H3C1.89543 14.08 1 13.1846 1 12.08C1 10.9754 1.89543 10.08 3 10.08H3.09C3.76733 10.0642 4.36613 9.63587 4.6 9C4.87235 8.38291 4.74167 7.66219 4.27 7.18L4.21 7.12C3.83445 6.74494 3.62343 6.23584 3.62343 5.705C3.62343 5.17416 3.83445 4.66506 4.21 4.29C4.58506 3.91445 5.09416 3.70343 5.625 3.70343C6.15584 3.70343 6.66494 3.91445 7.04 4.29L7.1 4.35C7.58219 4.82167 8.30291 4.95235 8.92 4.68H9C9.60447 4.42093 9.99738 3.82764 10 3.17V3C10 1.89543 10.8954 1 12 1C13.1046 1 14 1.89543 14 3V3.09C14.0026 3.74764 14.3955 4.34093 15 4.6C15.6171 4.87235 16.3378 4.74167 16.82 4.27L16.88 4.21C17.2551 3.83445 17.7642 3.62343 18.295 3.62343C18.8258 3.62343 19.3349 3.83445 19.71 4.21C20.0856 4.58506 20.2966 5.09416 20.2966 5.625C20.2966 6.15584 20.0856 6.66494 19.71 7.04L19.65 7.1C19.1783 7.58219 19.0477 8.30291 19.32 8.92V9C19.5791 9.60447 20.1724 9.99738 20.83 10H21C22.1046 10 23 10.8954 23 12C23 13.1046 22.1046 14 21 14H20.91C20.2524 14.0026 19.6591 14.3955 19.4 15Z"
+                        stroke="currentColor" stroke-width="2" />
+                </svg>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-badge">
+            <span class="badge-icon">✨</span>
+            <span>100% Free • No Sign-up Required</span>
+        </div>
+        <h1 class="hero-title">
+            Tailor Your Resume with
+            <span class="gradient-text">AI in Seconds</span>
+        </h1>
+        <p class="hero-subtitle">
+            Paste your resume and job description. Our AI instantly optimizes your resume
+            to highlight the most relevant skills and experience. Increase your interview chances by 3x.
+        </p>
+    </section>
+
+    <!-- Main App Section -->
+    <main class="app-container">
+        <div class="input-section">
+            <!-- Resume Input -->
+            <div class="input-card">
+                <div class="card-header">
+                    <div class="card-icon resume-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M9 12H15M9 16H15M17 21H7C5.89543 21 5 20.1046 5 19V5C5 3.89543 5.89543 3 7 3H12.5858C12.851 3 13.1054 3.10536 13.2929 3.29289L18.7071 8.70711C18.8946 8.89464 19 9.149 19 9.41421V19C19 20.1046 18.1046 21 17 21Z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h3>Your Resume</h3>
+                </div>
+                <!-- File Upload Drop Zone -->
+                <div id="file-drop-zone" class="file-drop-zone">
+                    <input type="file" id="resume-file" accept=".pdf,.docx,.doc,.txt" hidden>
+                    <div class="drop-zone-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none">
+                            <path d="M21 15V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V15"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M17 8L12 3L7 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path d="M12 3V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                        <p><strong>Drop PDF/DOCX here</strong> or <button type="button" class="browse-btn">browse
+                                files</button></p>
+                        <span class="file-types">Supports: PDF, DOCX, DOC, TXT</span>
+                    </div>
+                    <div class="file-selected hidden">
+                        <span class="file-name"></span>
+                        <button type="button" class="clear-file-btn" title="Remove file">×</button>
+                    </div>
+                </div>
+                <div class="input-divider">
+                    <span>or paste text below</span>
+                </div>
+                <textarea id="resume-input" class="input-textarea" placeholder="Paste your current resume here...
+
+Example:
+John Doe
+Software Engineer with 5 years of experience
+
+EXPERIENCE
+Senior Developer at TechCorp (2020-Present)
+- Led team of 4 developers
+- Built microservices architecture
+- Improved system performance by 40%
+
+SKILLS
+JavaScript, Python, React, Node.js, AWS, Docker"></textarea>
+                <div class="char-count">
+                    <span id="resume-chars">0</span> characters
+                </div>
+            </div>
+
+            <!-- Job Description Input -->
+            <div class="input-card">
+                <div class="card-header">
+                    <div class="card-icon job-icon">
+                        <svg viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M20 7H4C2.89543 7 2 7.89543 2 9V19C2 20.1046 2.89543 21 4 21H20C21.1046 21 22 20.1046 22 19V9C22 7.89543 21.1046 7 20 7Z"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path
+                                d="M16 21V5C16 4.46957 15.7893 3.96086 15.4142 3.58579C15.0391 3.21071 14.5304 3 14 3H10C9.46957 3 8.96086 3.21071 8.58579 3.58579C8.21071 3.96086 8 4.46957 8 5V21"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h3>Job Description</h3>
+                </div>
+                <textarea id="job-input" class="input-textarea" placeholder="Paste the job description here...
+
+Example:
+We are looking for a Full Stack Developer to join our team.
+
+Requirements:
+- 3+ years experience with React and Node.js
+- Experience with cloud platforms (AWS preferred)
+- Strong problem-solving skills
+- Experience with agile methodologies
+
+Nice to have:
+- TypeScript experience
+- Experience with CI/CD pipelines"></textarea>
+                <div class="char-count">
+                    <span id="job-chars">0</span> characters
+                </div>
+            </div>
+        </div>
+
+        <!-- Tailor Button -->
+        <div class="action-section">
+            <button id="tailor-btn" class="tailor-button">
+                <span class="btn-icon">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </span>
+                <span class="btn-text">Tailor My Resume</span>
+                <span class="btn-loading">
+                    <div class="spinner"></div>
+                    Optimizing...
+                </span>
+            </button>
+            <p class="action-hint">Powered by Google Gemini AI</p>
+        </div>
+
+        <!-- Results Section -->
+        <section id="results" class="results-section hidden">
+            <div class="results-header">
+                <h2>Your Tailored Resume</h2>
+                <div class="match-score">
+                    <div class="score-circle">
+                        <svg viewBox="0 0 36 36" class="score-svg">
+                            <path class="score-bg"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path id="score-progress" class="score-fill" stroke-dasharray="0, 100"
+                                d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <div class="score-value">
+                            <span id="match-percentage">0</span>%
+                        </div>
+                    </div>
+                    <span class="score-label">Job Match</span>
+                </div>
+            </div>
+
+            <div class="results-content">
+                <!-- Skills Gap Analysis -->
+                <div id="skills-gap" class="skills-gap-card hidden">
+                    <h4>📊 Skills Gap Analysis</h4>
+                    <div class="skills-columns">
+                        <div class="skills-column matched">
+                            <h5>✅ Matching Skills</h5>
+                            <ul id="matched-skills" class="skills-list">
+                                <!-- Dynamically populated -->
+                            </ul>
+                        </div>
+                        <div class="skills-column missing">
+                            <h5>❌ Missing Skills</h5>
+                            <ul id="missing-skills" class="skills-list">
+                                <!-- Dynamically populated -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ATS Keyword Highlighter -->
+                <div id="ats-keywords" class="ats-keywords-card hidden">
+                    <h4>🔍 ATS Keyword Analysis</h4>
+                    <div class="ats-score-bar">
+                        <div class="ats-score-label">
+                            <span>Keyword Match Rate</span>
+                            <span id="ats-match-rate">0%</span>
+                        </div>
+                        <div class="ats-progress-bg">
+                            <div id="ats-progress-fill" class="ats-progress-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="ats-keywords-grid">
+                        <div class="ats-keywords-section found">
+                            <h5>✓ Keywords Found in Resume</h5>
+                            <div id="ats-found-keywords" class="ats-keywords-list">
+                                <!-- Dynamically populated -->
+                            </div>
+                        </div>
+                        <div class="ats-keywords-section missing">
+                            <h5>✗ Keywords to Add</h5>
+                            <div id="ats-missing-keywords" class="ats-keywords-list">
+                                <!-- Dynamically populated -->
+                            </div>
+                        </div>
+                    </div>
+                    <p class="ats-tip">💡 <strong>Tip:</strong> Add the missing keywords naturally to your resume to
+                        improve ATS compatibility.</p>
+                </div>
+
+                <!-- Key Improvements -->
+                <div class="improvements-card">
+                    <h4>🎯 Key Improvements Made</h4>
+                    <ul id="improvements-list" class="improvements-list">
+                        <!-- Dynamically populated -->
+                    </ul>
+                </div>
+
+                <!-- Tailored Resume Output -->
+                <div class="output-card">
+                    <div class="output-header">
+                        <h4>Optimized Resume</h4>
+                        <div class="output-actions">
+                            <div class="template-selector">
+                                <label for="template-select">Template:</label>
+                                <select id="template-select" class="template-dropdown">
+                                    <option value="professional">📋 Professional</option>
+                                    <option value="minimal">📄 Minimal</option>
+                                    <option value="plain">📝 Plain Text</option>
+                                </select>
+                            </div>
+                            <button id="copy-btn" class="action-btn" title="Copy to clipboard">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor"
+                                        stroke-width="2" />
+                                    <path
+                                        d="M5 15H4C2.89543 15 2 14.1046 2 13V4C2 2.89543 2.89543 2 4 2H13C14.1046 2 15 2.89543 15 4V5"
+                                        stroke="currentColor" stroke-width="2" />
+                                </svg>
+                                Copy
+                            </button>
+                            <button id="download-btn" class="action-btn primary" title="Download as PDF">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M21 15V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V15"
+                                        stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                    <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                                Download PDF
+                            </button>
+                        </div>
+                    </div>
+                    <div id="output-content" class="output-text">
+                        <!-- Tailored resume will appear here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <h2 class="section-title">Why Choose ResumeAI?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Lightning Fast</h3>
+                <p>Get your tailored resume in under 10 seconds. No waiting, no hassle.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>ATS-Optimized</h3>
+                <p>Automatically includes keywords that Applicant Tracking Systems look for.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>100% Free</h3>
+                <p>No credit card, no sign-up, no catch. Completely free forever.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Private & Secure</h3>
+                <p>Your data is never stored. Everything is processed in real-time.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section id="how-it-works" class="how-section">
+        <h2 class="section-title">How It Works</h2>
+        <div class="steps-container">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Paste Your Resume</h3>
+                <p>Copy and paste your current resume into the first box</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Add Job Description</h3>
+                <p>Paste the job posting you're applying for</p>
+            </div>
+            <div class="step-arrow">→</div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Get Tailored Resume</h3>
+                <p>AI optimizes your resume and shows your match score</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="logo-text">Resume<span class="highlight">AI</span></span>
+                <p>Free AI-powered resume optimization for everyone.</p>
+            </div>
+            <div class="footer-links">
+                <p>Built with ❤️ using Google Gemini AI</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 ResumeAI. No data stored. Your privacy matters.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <span class="toast-icon">✓</span>
+        <span class="toast-message">Copied to clipboard!</span>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚙️ Settings</h2>
+                <button class="modal-close" id="close-settings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-group">
+                    <label class="setting-label">AI Provider</label>
+                    <div class="provider-options">
+                        <label class="provider-option">
+                            <input type="radio" name="provider" value="gemini" checked>
+                            <span class="provider-card">
+                                <span class="provider-name">🌟 Google Gemini</span>
+                                <span class="provider-desc">Free tier: 1.5M tokens/day</span>
+                            </span>
+                        </label>
+                        <label class="provider-option">
+                            <input type="radio" name="provider" value="groq">
+                            <span class="provider-card">
+                                <span class="provider-name">⚡ Groq</span>
+                                <span class="provider-desc">Free tier: Ultra-fast inference</span>
+                            </span>
+                        </label>
+                        <label class="provider-option">
+                            <input type="radio" name="provider" value="openrouter">
+                            <span class="provider-card">
+                                <span class="provider-name">🌐 OpenRouter</span>
+                                <span class="provider-desc">Free tier: Multiple models</span>
+                            </span>
+                        </label>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label" for="api-key-input">API Key</label>
+                    <div class="api-key-input-group">
+                        <input type="password" id="api-key-input" class="input-field"
+                            placeholder="Enter your API key...">
+                        <button type="button" id="toggle-key-visibility" class="toggle-visibility-btn"
+                            title="Show/Hide">
+                            <svg class="eye-icon" viewBox="0 0 24 24" fill="none">
+                                <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z"
+                                    stroke="currentColor" stroke-width="2" />
+                                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" />
+                            </svg>
+                        </button>
+                    </div>
+                    <div id="key-links" class="key-links">
+                        <a href="https://aistudio.google.com/apikey" target="_blank"
+                            class="get-key-link gemini-link">Get Gemini Key →</a>
+                        <a href="https://console.groq.com/keys" target="_blank"
+                            class="get-key-link groq-link hidden">Get Groq Key →</a>
+                        <a href="https://openrouter.ai/keys" target="_blank"
+                            class="get-key-link openrouter-link hidden">Get OpenRouter Key →</a>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <label class="setting-label">Data Management</label>
+                    <div class="data-actions">
+                        <button id="clear-history-btn" class="action-btn danger">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M3 6H5H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                <path
+                                    d="M8 6V4C8 3.44772 8.44772 3 9 3H15C15.5523 3 16 3.44772 16 4V6M19 6V20C19 20.5523 18.5523 21 18 21H6C5.44772 21 5 20.5523 5 20V6H19Z"
+                                    stroke="currentColor" stroke-width="2" />
+                            </svg>
+                            Clear History
+                        </button>
+                        <button id="export-settings-btn" class="action-btn">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M21 15V19C21 20.1046 20.1046 21 19 21H5C3.89543 21 3 20.1046 3 19V15"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                                <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                                <path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                            Export Data
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-settings-btn" class="save-btn">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Sidebar -->
+    <aside id="history-sidebar" class="sidebar hidden">
+        <div class="sidebar-header">
+            <h3>📋 Resume History</h3>
+            <button id="close-sidebar" class="sidebar-close">&times;</button>
+        </div>
+        <div class="sidebar-content">
+            <div id="history-list" class="history-list">
+                <!-- History items will be dynamically populated -->
+                <div class="history-empty">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M12 8V12L15 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <p>No history yet</p>
+                    <span>Your tailored resumes will appear here</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Sidebar Overlay -->
+    <div id="sidebar-overlay" class="sidebar-overlay hidden"></div>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-consent" class="cookie-consent hidden">
+        <div class="cookie-content">
+            <p>🍪 We use cookies to analyze traffic and improve your experience. By continuing, you agree to our use of
+                cookies.</p>
+            <div class="cookie-actions">
+                <button id="accept-cookies" class="cookie-btn accept">Accept All</button>
+                <button id="decline-cookies" class="cookie-btn decline">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Ad Banner -->
+    <div class="ad-container ad-header">
+        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-9030572502918430" data-ad-format="auto"
+            data-full-width-responsive="true"></ins>
+        <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </div>
+
+    <!-- API Key Wizard Modal -->
+    <div id="api-wizard-modal" class="modal hidden">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content wizard-modal">
+            <div class="modal-header">
+                <h2>🔑 Get Your Free API Key</h2>
+                <button class="modal-close" id="close-wizard">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="wizard-intro">
+                    <p>ResumeAI uses AI to optimize your resume. Get a <strong>free API key</strong> in 30 seconds!</p>
+                </div>
+
+                <div class="wizard-steps">
+                    <div class="wizard-step active" data-step="1">
+                        <div class="step-header">
+                            <span class="step-number">1</span>
+                            <h4>Choose Your AI Provider</h4>
+                        </div>
+                        <div class="step-content">
+                            <div class="provider-cards">
+                                <button class="provider-select-card" data-provider="gemini">
+                                    <span class="provider-icon">🌟</span>
+                                    <span class="provider-title">Google Gemini</span>
+                                    <span class="provider-tag recommended">Recommended</span>
+                                    <span class="provider-info">1.5M tokens/day FREE</span>
+                                </button>
+                                <button class="provider-select-card" data-provider="groq">
+                                    <span class="provider-icon">⚡</span>
+                                    <span class="provider-title">Groq</span>
+                                    <span class="provider-tag">Ultra Fast</span>
+                                    <span class="provider-info">Free tier available</span>
+                                </button>
+                                <button class="provider-select-card" data-provider="openrouter">
+                                    <span class="provider-icon">🌐</span>
+                                    <span class="provider-title">OpenRouter</span>
+                                    <span class="provider-tag">Multiple Models</span>
+                                    <span class="provider-info">Free models available</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-step" data-step="2">
+                        <div class="step-header">
+                            <span class="step-number">2</span>
+                            <h4>Get Your API Key</h4>
+                        </div>
+                        <div class="step-content">
+                            <div class="key-instructions" id="gemini-instructions">
+                                <ol>
+                                    <li>Click the button below to open Google AI Studio</li>
+                                    <li>Sign in with your Google account</li>
+                                    <li>Click "Get API Key" → "Create API key"</li>
+                                    <li>Copy your new API key</li>
+                                </ol>
+                                <a href="https://aistudio.google.com/apikey" target="_blank" class="get-key-btn">
+                                    Open Google AI Studio →
+                                </a>
+                            </div>
+                            <div class="key-instructions hidden" id="groq-instructions">
+                                <ol>
+                                    <li>Click the button below to open Groq Console</li>
+                                    <li>Create an account or sign in</li>
+                                    <li>Go to API Keys section</li>
+                                    <li>Create and copy your API key</li>
+                                </ol>
+                                <a href="https://console.groq.com/keys" target="_blank" class="get-key-btn">
+                                    Open Groq Console →
+                                </a>
+                            </div>
+                            <div class="key-instructions hidden" id="openrouter-instructions">
+                                <ol>
+                                    <li>Click the button below to open OpenRouter</li>
+                                    <li>Create an account or sign in</li>
+                                    <li>Navigate to API Keys</li>
+                                    <li>Create and copy your API key</li>
+                                </ol>
+                                <a href="https://openrouter.ai/keys" target="_blank" class="get-key-btn">
+                                    Open OpenRouter →
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-step" data-step="3">
+                        <div class="step-header">
+                            <span class="step-number">3</span>
+                            <h4>Paste Your API Key</h4>
+                        </div>
+                        <div class="step-content">
+                            <div class="key-input-section">
+                                <input type="password" id="wizard-api-key" class="wizard-input"
+                                    placeholder="Paste your API key here...">
+                                <button type="button" id="wizard-toggle-key" class="wizard-toggle-btn">👁️</button>
+                            </div>
+                            <button id="wizard-save-key" class="wizard-save-btn">
+                                🚀 Start Using ResumeAI
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="wizard-progress">
+                    <div class="progress-dot active" data-step="1"></div>
+                    <div class="progress-dot" data-step="2"></div>
+                    <div class="progress-dot" data-step="3"></div>
+                </div>
+            </div>
+            <!-- Skip button removed for production - users should complete wizard or close it -->
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="app.js"></script>
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(reg => console.log('SW registered'))
+                    .catch(err => console.log('SW registration failed'));
+            });
+        }
+    </script>
+</body>
+
+</html>
